@@ -2,7 +2,7 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import MovieCard from './MovieCard';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Navigation } from 'swiper';
+import { Pagination, Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
@@ -20,7 +20,6 @@ const MovieSlide = ({ movies, page }) => {
         slidesPerView={1}
         slidesPerGroup={1}
         speed={1000}
-        preloadImages={false}
         watchSlidesProgress={true}
         breakpoints={{
           320: { slidesPerView: 1, centeredSlides: true, slidesPerGroup: 1 },
