@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { movieAction } from './../redux/actions/MovieAction';
 import { Col, Container, Row, Pagination } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
-import PuffLoader from 'react-spinners/PuffLoader';
+import { PuffLoader } from 'react-spinners';
 import FilterCard from '../component/FilterCard';
 import SortSlector from '../component/SortSlector';
 import FilterSlector from '../component/FilterSlector';

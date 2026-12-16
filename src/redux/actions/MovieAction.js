@@ -1,7 +1,7 @@
 import api from '../api';
 import { movieActions } from '../reducers/movieReducer';
 
-const API_KEY = process.env.REACT_APP_API_KEY;
+const API_KEY = import.meta.env.REACT_APP_API_KEY;
 const BANNER_SIZE = window.innerWidth <= 600 ? 'w300' : 'w780';
 
 function preloadBannerImage(backdropPath) {

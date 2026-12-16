@@ -4,6 +4,7 @@
 ![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-2.x-764ABC?logo=redux&logoColor=white)
 ![React Router](https://img.shields.io/badge/React%20Router-7-CA4245?logo=reactrouter&logoColor=white)
 ![TMDB](https://img.shields.io/badge/Data-TMDB%20API-01B4E4?logo=themoviedatabase&logoColor=white)
+![Vite](https://img.shields.io/badge/Build-Vite-646CFF?logo=vite&logoColor=white)
 ![Deploy](https://img.shields.io/badge/Deploy-Vercel%20%2F%20Netlify-000000?logo=vercel&logoColor=white)
 
 **TMDB 데이터를 "탐색 → 미리보기 → 결정"의 흐름으로 압축한, 이미지 중심 영화 탐색 SPA입니다.**
@@ -70,8 +71,8 @@ docs/images/
 
 ## 2) 기술 스택 및 도입 배경 (Tech & Why)
 
-- **React 18 + Create React App**
-  컴포넌트 단위로 화면을 분리하고, 라우트 단위 코드 스플리팅으로 초기 번들을 관리하기 위해 채택.
+- **React 18 + Vite**
+  컴포넌트 단위로 화면을 분리하고, 라우트 단위 코드 스플리팅으로 초기 번들을 관리하기 위해 채택. 처음엔 Create React App으로 만들었는데, CRA가 더 이상 관리되지 않아 `npm audit` 경고가 118건까지 쌓였습니다. Vite로 옮기고 나니 경고가 0건이 됐고, 첫 화면 JS도 gzip 178.8 → 159.5 kB로 줄었습니다. 이미 배포 환경에 저장된 `REACT_APP_` 변수는 `envPrefix`로 그대로 읽어서, 이전하면서 배포 설정을 바꿀 필요가 없었습니다.
 - **React Router v7 (`createBrowserRouter` 데이터 라우터)**
   중첩 라우팅과 `errorElement` 기반 에러 경계를 선언적으로 구성하고, 페이지를 `lazy`/`Suspense`로 분리하기 위해 도입.
 - **Redux Toolkit + Thunk**
@@ -287,7 +288,7 @@ useEffect(() => {
 
 ## 6) 실행 방법
 
-패키지 매니저: `npm` · 권장 Node: `>=16`
+패키지 매니저: `npm` · Node: `>=20.19`
 
 ```bash
 # 1) 의존성 설치
@@ -299,13 +300,16 @@ echo "REACT_APP_API_KEY=발급받은_TMDB_API_KEY" > .env
 # REACT_APP_IMAGE_PROXY=https://your-domain/api/image
 
 # 3) 개발 서버
-npm start          # http://localhost:3000
+npm start          # http://localhost:3000 (Vite 개발 서버)
 
-# 4) 프로덕션 빌드
+# 4) 테스트 · 프로덕션 빌드(build/ 폴더)
+npm test
 npm run build
 ```
 
 > ⚠️ TMDB API Key가 없으면 데이터가 로드되지 않습니다. `.env`는 `.gitignore`에 포함되어 커밋되지 않습니다.
+
+**CI** — PR마다 GitHub Actions가 테스트, 빌드, `npm audit`(중간 이상 0건)를 확인합니다.
 
 **배포** — SPA 특성상 새로고침 시 클라이언트 라우트가 404가 되지 않도록 모든 경로를 `index.html`로 rewrite 합니다.
 
@@ -319,7 +323,7 @@ npm run build
 - **측정 자동화** — Lighthouse CI를 붙여 PR마다 성능 회귀를 감지.
 - **이미지 프록시 적용** — 이미 마련해 둔 `REACT_APP_IMAGE_PROXY` 확장 지점을 통해 WebP/AVIF 변환을 실제 연결.
 - **타입 안정성** — 외부 API 응답에 TypeScript + 런타임 스키마 검증을 도입.
-- **테스트** — 유틸(`tmdbImage`)·리듀서·페이지네이션 경계 로직부터 단위 테스트로 회귀 방지.
+- **테스트** — 지금은 TMDB 호출 래퍼만 Vitest로 확인합니다. 유틸(`tmdbImage`)·리듀서·페이지네이션 경계 로직으로 넓혀 회귀를 막을 계획입니다.
 
 ---
 
