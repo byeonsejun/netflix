@@ -2,7 +2,7 @@
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
 ![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-2.x-764ABC?logo=redux&logoColor=white)
-![React Router](https://img.shields.io/badge/React%20Router-6-CA4245?logo=reactrouter&logoColor=white)
+![React Router](https://img.shields.io/badge/React%20Router-7-CA4245?logo=reactrouter&logoColor=white)
 ![TMDB](https://img.shields.io/badge/Data-TMDB%20API-01B4E4?logo=themoviedatabase&logoColor=white)
 ![Deploy](https://img.shields.io/badge/Deploy-Vercel%20%2F%20Netlify-000000?logo=vercel&logoColor=white)
 
@@ -72,12 +72,12 @@ docs/images/
 
 - **React 18 + Create React App**
   컴포넌트 단위로 화면을 분리하고, 라우트 단위 코드 스플리팅으로 초기 번들을 관리하기 위해 채택.
-- **React Router v6 (`createBrowserRouter` 데이터 라우터)**
+- **React Router v7 (`createBrowserRouter` 데이터 라우터)**
   중첩 라우팅과 `errorElement` 기반 에러 경계를 선언적으로 구성하고, 페이지를 `lazy`/`Suspense`로 분리하기 위해 도입.
 - **Redux Toolkit + Thunk**
   지도/배너/필터처럼 여러 화면이 공유하는 영화 상태를 보일러플레이트 최소화로 다루고, 비동기 로직(`loading → 성공/실패`)을 컴포넌트 밖 Thunk로 분리하기 위해 선택.
-- **Axios (인스턴스 + 인터셉터)**
-  TMDB 베이스 URL/헤더를 한 곳에 고정하고, 요청·응답 인터셉터로 공통 에러 처리 지점을 확보.
+- **fetch 래퍼 (`src/redux/api.js`)**
+  처음엔 Axios 인스턴스를 썼는데, TMDB는 GET만 부르고 인터셉터도 실제로 하는 일이 없었습니다. 보안 경고가 있던 옛 Axios를 올리는 대신 15줄짜리 `fetch` 래퍼로 바꿨고, 번들이 gzip 기준 약 17 kB 줄었습니다. 호출하는 쪽은 그대로 `res.data`를 읽습니다.
 - **Swiper**
   데스크톱~모바일까지 14단계 브레이크포인트로 `slidesPerView`를 세분화한 반응형 캐러셀을 구현하기 위해 도입.
 - **react-youtube + React Portal**
@@ -95,7 +95,7 @@ docs/images/
 flowchart TD
   User["사용자"] -->|"검색 / 정렬 / 필터 / 호버"| UI["React 컴포넌트 (pages · component)"]
   UI -->|"useDispatch"| Thunk["Thunk 액션 (MovieAction.js)"]
-  Thunk -->|"Axios"| TMDB["TMDB REST API"]
+  Thunk -->|"fetch"| TMDB["TMDB REST API"]
   TMDB --> Thunk
   Thunk -->|"dispatch"| Slice["Redux Slice (movieReducer.js)"]
   Slice -->|"useSelector"| UI
@@ -142,7 +142,7 @@ src/
 │  └─ ui/ModalPortal.jsx    # createPortal 래퍼
 ├─ redux/
 │  ├─ store.js
-│  ├─ api.js                # Axios 인스턴스 + 인터셉터
+│  ├─ api.js                # TMDB fetch 래퍼(GET, 실패 시 상태 코드)
 │  ├─ actions/MovieAction.js     # Thunk 비동기 액션 모음
 │  └─ reducers/movieReducer.js   # createSlice (nowContent / originalContent 분리)
 └─ util/
