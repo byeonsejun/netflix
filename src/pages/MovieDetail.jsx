@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { movieAction } from './../redux/actions/MovieAction';
-import PuffLoader from 'react-spinners/PuffLoader';
+import { PuffLoader } from 'react-spinners';
 import { Container, Row, Col, Tab, Tabs, Button } from 'react-bootstrap';
 
 import '@fortawesome/fontawesome-svg-core/styles.css';

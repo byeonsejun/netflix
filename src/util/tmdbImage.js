@@ -10,7 +10,7 @@
 const BASE = 'https://image.tmdb.org/t/p';
 
 function wrapWithProxyIfSet(url) {
-  const proxy = typeof process !== 'undefined' && process.env.REACT_APP_IMAGE_PROXY;
+  const proxy = import.meta.env.REACT_APP_IMAGE_PROXY;
   if (!proxy) return url;
   return `${proxy}?url=${encodeURIComponent(url)}`;
 }
